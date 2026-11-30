@@ -28,14 +28,14 @@
   @media (max-width:640px){.wrap{padding:0 16px;}}
 
   /* ヘッダー */
-  header{border-bottom:1px solid var(--line);}
+  header{position:sticky;top:0;background:#ffffff;z-index:100;border-bottom:1px solid var(--line);}
   .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;}
   .header-logo{display:block;line-height:0;}
   .header-logo img{height:80px;width:auto;}
   nav{display:flex;gap:8px;flex-wrap:wrap;}
   nav a{
     display:inline-flex;align-items:center;min-height:44px;
-    padding:0 12px;font-size:14px;text-decoration:none;
+    padding:0 12px;font-size:16px;text-decoration:none;
   }
   nav a:hover{text-decoration:underline;text-underline-offset:4px;}
   @media (max-width:640px){
@@ -66,9 +66,10 @@
   }
 
   /* セクション共通 */
-  section{padding:64px 0;}
+  section{padding:64px 0;scroll-margin-top:144px;}
+  @media (max-width:640px){section{scroll-margin-top:176px;}}
   .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;}
-  .section-head h2{font-size:24px;font-weight:700;line-height:1.35;}
+  .section-head h2{font-size:30px;font-weight:700;line-height:1.35;}
   .section-head .en{font-size:12px;letter-spacing:.16em;color:var(--muted);}
 
   /* 事業内容 */
@@ -80,7 +81,7 @@
   }
   .service:hover .service-name{text-decoration:underline;text-underline-offset:6px;}
   .service-name{font-size:24px;font-weight:500;line-height:1.4;}
-  .service-desc{margin-top:8px;font-size:16px;color:var(--muted);max-width:40em;}
+  .service-desc{margin-top:8px;font-size:18px;color:var(--muted);max-width:40em;}
   .service-arrow{font-size:24px;color:var(--green);flex:none;line-height:1;}
   @media (max-width:640px){.service{padding:24px 4px;}}
 
@@ -88,7 +89,7 @@
   .news-list{border-top:1px solid var(--line);list-style:none;}
   .news-list li{
     display:flex;gap:32px;padding:16px 8px;border-bottom:1px solid var(--line);
-    font-size:16px;
+    font-size:18px;
   }
   .news-date{font-variant-numeric:tabular-nums;color:var(--muted);flex:none;}
   @media (max-width:640px){.news-list li{flex-direction:column;gap:4px;}}
@@ -97,7 +98,7 @@
   table.profile{width:100%;border-collapse:collapse;border-top:1px solid var(--line);}
   table.profile th,table.profile td{
     padding:16px 8px;border-bottom:1px solid var(--line);
-    font-size:16px;text-align:left;vertical-align:top;
+    font-size:18px;text-align:left;vertical-align:top;
   }
   table.profile th{font-weight:500;width:160px;flex:none;}
   @media (max-width:640px){table.profile th{width:96px;}}
