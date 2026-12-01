@@ -18,6 +18,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
   body{
     font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",sans-serif;
     color:var(--navy);
@@ -26,7 +27,7 @@
     line-height:1.8;
     -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--navy);transition:color .2s ease;}
+  a{color:var(--navy);}
   a:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
   ::selection{background:rgba(24,184,120,.28);}
   .wrap{max-width:960px;margin:0 auto;padding:0 32px;}
@@ -89,7 +90,6 @@
     border-left:3px solid var(--green);padding-left:16px;
   }
   .section-head h2{font-size:30px;font-weight:700;line-height:1.35;letter-spacing:.03em;}
-  .section-head .en{font-size:12px;font-weight:500;letter-spacing:.28em;color:var(--muted);}
 
   /* 事業内容 */
   .service-list{border-top:1px solid var(--line);}
@@ -97,14 +97,10 @@
     display:flex;align-items:center;justify-content:space-between;gap:24px;
     padding:32px 8px;border-bottom:1px solid var(--line);
     text-decoration:none;min-height:44px;
-    transition:background-color .25s ease;
   }
   .service:hover{background:var(--pale);}
-  .service:hover .service-name{text-decoration:underline;text-underline-offset:6px;}
   .service-name{font-size:24px;font-weight:700;line-height:1.4;letter-spacing:.02em;}
   .service-desc{margin-top:8px;font-size:18px;color:var(--muted);max-width:40em;}
-  .service-arrow{font-size:24px;color:var(--green);flex:none;line-height:1;transition:transform .25s ease;}
-  .service:hover .service-arrow{transform:translateX(4px);}
   @media (max-width:640px){.service{padding:24px 4px;}}
 
   /* 進捗 */
@@ -183,7 +179,6 @@
     <div class="wrap">
       <div class="section-head">
         <h2>事業内容</h2>
-        <span class="en">SERVICES</span>
       </div>
       <div class="service-list">
         <a class="service" href="https://hitokoma-letter-poc.vercel.app/">
@@ -191,14 +186,12 @@
             <span class="service-name">ひとコマだより</span>
             <span class="service-desc" style="display:block;">離れて暮らす祖父母へ、写真とメッセージを毎月郵送するサービスです。</span>
           </span>
-          <span class="service-arrow" aria-hidden="true">→</span>
         </a>
         <a class="service" href="https://executive-dining.vercel.app/">
           <span>
             <span class="service-name">Executive Dining</span>
             <span class="service-desc" style="display:block;">ビジネス会食の店選びに使う、会食専用の口コミサービスです。</span>
           </span>
-          <span class="service-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -213,7 +206,6 @@
     <div class="wrap">
       <div class="section-head">
         <h2>進捗</h2>
-        <span class="en">NEWS</span>
       </div>
       <ul class="news-list">
         <li>
@@ -233,7 +225,6 @@
     <div class="wrap">
       <div class="section-head">
         <h2>概要</h2>
-        <span class="en">ABOUT</span>
       </div>
       <table class="profile">
         <tr>
