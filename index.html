@@ -91,17 +91,73 @@
   }
   .section-head h2{font-size:30px;font-weight:700;line-height:1.35;letter-spacing:.03em;}
 
-  /* 事業内容 */
+  /* 事業内容（アコーディオン） */
   .service-list{border-top:1px solid var(--line);}
-  .service{
+  .service-item{border-bottom:1px solid var(--line);}
+  .service-heading{margin:0;font:inherit;}
+  .service-toggle{
     display:flex;align-items:center;justify-content:space-between;gap:24px;
-    padding:32px 8px;border-bottom:1px solid var(--line);
-    text-decoration:none;min-height:44px;
+    width:100%;padding:32px 8px;min-height:44px;
+    background:none;border:none;cursor:pointer;text-align:left;
+    font:inherit;color:inherit;
   }
-  .service:hover{background:var(--pale);}
-  .service-name{font-size:24px;font-weight:700;line-height:1.4;letter-spacing:.02em;}
-  .service-desc{margin-top:8px;font-size:18px;color:var(--muted);max-width:40em;}
-  @media (max-width:640px){.service{padding:24px 4px;}}
+  .service-toggle:hover{background:var(--pale);}
+  .service-toggle:focus-visible{outline:2px solid var(--green);outline-offset:-2px;}
+  .service-name{display:block;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:.02em;}
+  .service-desc{display:block;margin-top:8px;font-size:18px;font-weight:400;color:var(--muted);max-width:40em;}
+  .service-icon{position:relative;flex:none;width:20px;height:20px;}
+  .service-icon::before,.service-icon::after{
+    content:"";position:absolute;left:50%;top:50%;background:var(--navy);
+  }
+  .service-icon::before{width:20px;height:2px;transform:translate(-50%,-50%);}
+  .service-icon::after{
+    width:2px;height:20px;transform:translate(-50%,-50%);
+    transition:transform .25s ease,opacity .25s ease;
+  }
+  .service-toggle[aria-expanded="true"] .service-icon::after{
+    transform:translate(-50%,-50%) rotate(90deg);opacity:0;
+  }
+  .service-panel{overflow:hidden;transition:height .3s ease;}
+  .service-panel-inner{padding:8px 8px 40px;}
+  .service-about{font-size:18px;max-width:44em;}
+  .service-steps-title{margin-top:32px;font-size:16px;font-weight:700;letter-spacing:.02em;}
+  .steps{display:flex;gap:28px;list-style:none;margin-top:16px;}
+  .step{flex:1;position:relative;background:var(--pale);border-radius:8px;padding:16px 14px;}
+  .step:not(:last-child)::after{
+    content:"";position:absolute;right:-19px;top:50%;
+    width:9px;height:9px;
+    border-top:2px solid var(--green);border-right:2px solid var(--green);
+    transform:translateY(-50%) rotate(45deg);
+  }
+  .step-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--green);color:#ffffff;font-size:14px;font-weight:700;line-height:1;
+  }
+  .step-title{display:block;margin-top:10px;font-size:16px;font-weight:700;line-height:1.5;}
+  .step-text{display:block;margin-top:6px;font-size:14px;color:var(--muted);line-height:1.7;}
+  .service-status{margin-top:32px;font-size:16px;}
+  .status-label{font-weight:700;}
+  .service-link{margin-top:24px;}
+  .service-button{
+    display:inline-flex;align-items:center;min-height:48px;
+    padding:0 28px;background:var(--navy);color:#ffffff;
+    font-size:16px;font-weight:700;text-decoration:none;border-radius:4px;
+  }
+  .service-button:hover{background:#0b6e42;}
+  @media (max-width:640px){
+    .service-toggle{padding:24px 4px;}
+    .service-panel-inner{padding:4px 4px 32px;}
+    .steps{flex-direction:column;gap:24px;}
+    .step:not(:last-child)::after{
+      right:auto;left:50%;top:auto;bottom:-17px;
+      transform:translateX(-50%) rotate(135deg);
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .service-panel{transition:none;}
+    .service-icon::after{transition:none;}
+  }
 
   /* 進捗 */
   .news-list{border-top:1px solid var(--line);list-style:none;}
@@ -181,18 +237,88 @@
         <h2>事業内容</h2>
       </div>
       <div class="service-list">
-        <a class="service" href="https://hitokoma.link-with.jp/">
-          <span>
-            <span class="service-name">ひとコマだより</span>
-            <span class="service-desc" style="display:block;">離れて暮らす祖父母へ、写真とメッセージを毎月郵送するサービスです。</span>
-          </span>
-        </a>
-        <a class="service" href="https://dining.link-with.jp/">
-          <span>
-            <span class="service-name">Executive Dining</span>
-            <span class="service-desc" style="display:block;">ビジネス会食の店選びに使う、会食専用の口コミサービスです。</span>
-          </span>
-        </a>
+        <div class="service-item">
+          <h3 class="service-heading">
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="panel-hitokoma" id="toggle-hitokoma">
+              <span>
+                <span class="service-name">ひとコマだより</span>
+                <span class="service-desc">離れて暮らす祖父母へ、写真とメッセージを毎月郵送するサービスです。</span>
+              </span>
+              <span class="service-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="service-panel" id="panel-hitokoma" role="region" aria-labelledby="toggle-hitokoma" hidden>
+            <div class="service-panel-inner">
+              <p class="service-about">離れて暮らす祖父母へ、写真とメッセージカードを毎月郵送するサービスです。送るのは孫世代と、子どもの写真を送りたい親世代です。スマートフォンを使いこなせない祖父母にも、印刷した写真がそのまま届きます。</p>
+              <p class="service-steps-title">仕組み</p>
+              <ol class="steps">
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <span class="step-title">写真とメッセージを送る</span>
+                  <span class="step-text">サイトから写真とひとことメッセージを送ります。</span>
+                </li>
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <span class="step-title">印刷</span>
+                  <span class="step-text">写真とメッセージカードを印刷します。</span>
+                </li>
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <span class="step-title">毎月はじめに発送</span>
+                  <span class="step-text">前月の写真をまとめて、封筒で郵送します。</span>
+                </li>
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">4</span>
+                  <span class="step-title">祖父母の元へ届く</span>
+                  <span class="step-text">自宅のポストに届きます。</span>
+                </li>
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">5</span>
+                  <span class="step-title">アルバムに溜まっていく</span>
+                  <span class="step-text">初回に送るアルバムに、毎月の写真が1年分溜まります。</span>
+                </li>
+              </ol>
+              <p class="service-status"><span class="status-label">現在の状況：</span>申込を受け付けています。有料テスト（月額500円）の開始に向けて準備中です。</p>
+              <p class="service-link"><a class="service-button" href="https://hitokoma.link-with.jp/">サイトを見る</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <h3 class="service-heading">
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="panel-dining" id="toggle-dining">
+              <span>
+                <span class="service-name">Executive Dining</span>
+                <span class="service-desc">ビジネス会食の店選びに使う、会食専用の口コミサービスです。</span>
+              </span>
+              <span class="service-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="service-panel" id="panel-dining" role="region" aria-labelledby="toggle-dining" hidden>
+            <div class="service-panel-inner">
+              <p class="service-about">ビジネス会食のための口コミサービスです。個室の有無や席のつくりなど、会食で使いやすいかどうかという観点で店舗情報をまとめています。名古屋から開始しました。</p>
+              <p class="service-steps-title">仕組み</p>
+              <ol class="steps">
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <span class="step-title">初期情報を掲載</span>
+                  <span class="step-text">運営が会食の観点でまとめた店舗情報を掲載します。</span>
+                </li>
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <span class="step-title">口コミが集まる</span>
+                  <span class="step-text">メンバーが、実際に会食で使った店の口コミを投稿します。</span>
+                </li>
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <span class="step-title">初期情報を外す</span>
+                  <span class="step-text">口コミが3件に達した店では、初期情報を表示から外します。</span>
+                </li>
+              </ol>
+              <p class="service-status"><span class="status-label">現在の状況：</span>店舗情報を整備中です。</p>
+              <p class="service-link"><a class="service-button" href="https://dining.link-with.jp/">サイトを見る</a></p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -271,6 +397,39 @@
     link.type = "image/png";
     link.href = img.src;
     document.head.appendChild(link);
+  })();
+</script>
+<script>
+  // 事業内容のアコーディオン開閉
+  (function () {
+    var toggles = document.querySelectorAll(".service-toggle");
+    Array.prototype.forEach.call(toggles, function (btn) {
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!panel) return;
+      btn.addEventListener("click", function () {
+        var isOpen = btn.getAttribute("aria-expanded") === "true";
+        function onEnd(e) {
+          if (e.propertyName !== "height") return;
+          panel.removeEventListener("transitionend", onEnd);
+          panel.style.height = "";
+          if (btn.getAttribute("aria-expanded") !== "true") panel.hidden = true;
+        }
+        if (isOpen) {
+          btn.setAttribute("aria-expanded", "false");
+          panel.style.height = panel.scrollHeight + "px";
+          void panel.offsetHeight;
+          panel.addEventListener("transitionend", onEnd);
+          panel.style.height = "0px";
+        } else {
+          btn.setAttribute("aria-expanded", "true");
+          panel.hidden = false;
+          panel.style.height = "0px";
+          void panel.offsetHeight;
+          panel.addEventListener("transitionend", onEnd);
+          panel.style.height = panel.scrollHeight + "px";
+        }
+      });
+    });
   })();
 </script>
 </body>
