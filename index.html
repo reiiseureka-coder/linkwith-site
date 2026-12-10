@@ -93,7 +93,11 @@
 
   /* 事業内容（アコーディオン） */
   .service-list{border-top:1px solid var(--line);}
-  .service-item{border-bottom:1px solid var(--line);}
+  .service-item{border-bottom:1px solid var(--line);--svc-accent:var(--navy);--svc-accent-dark:#16222d;--svc-tint:#F4F9F6;--svc-card:#ffffff;--svc-line:var(--line);}
+  .service-item--hitokoma{--svc-accent:#a5523b;--svc-accent-dark:#8a4230;--svc-tint:#f5f1e9;--svc-card:#fffcf5;--svc-line:#dedfce;}
+  .service-item--dining{--svc-accent:#354b2e;--svc-accent-dark:#2b3d25;--svc-tint:#f8f7f3;--svc-card:#ffffff;--svc-line:#e3e1d8;}
+  .service-item--hitokoma .service-name{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",serif;}
+  .service-item--dining .service-name,.service-item--dining .service-steps-title,.service-item--dining .step-title{font-family:Georgia,"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",serif;}
   .service-heading{margin:0;font:inherit;}
   .service-toggle{
     display:flex;align-items:center;justify-content:space-between;gap:24px;
@@ -101,13 +105,13 @@
     background:none;border:none;cursor:pointer;text-align:left;
     font:inherit;color:inherit;
   }
-  .service-toggle:hover{background:var(--pale);}
-  .service-toggle:focus-visible{outline:2px solid var(--green);outline-offset:-2px;}
+  .service-toggle:hover{background:var(--svc-tint);}
+  .service-toggle:focus-visible{outline:2px solid var(--svc-accent);outline-offset:-2px;}
   .service-name{display:block;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:.02em;}
   .service-desc{display:block;margin-top:8px;font-size:18px;font-weight:400;color:var(--muted);max-width:40em;}
   .service-icon{position:relative;flex:none;width:20px;height:20px;}
   .service-icon::before,.service-icon::after{
-    content:"";position:absolute;left:50%;top:50%;background:var(--navy);
+    content:"";position:absolute;left:50%;top:50%;background:var(--svc-accent);
   }
   .service-icon::before{width:20px;height:2px;transform:translate(-50%,-50%);}
   .service-icon::after{
@@ -118,33 +122,32 @@
     transform:translate(-50%,-50%) rotate(90deg);opacity:0;
   }
   .service-panel{overflow:hidden;transition:height .3s ease;}
-  .service-panel-inner{padding:8px 8px 40px;}
+  .service-panel-inner{padding:8px 8px 40px;background:var(--svc-tint);}
   .service-about{font-size:18px;max-width:44em;}
   .service-steps-title{margin-top:32px;font-size:16px;font-weight:700;letter-spacing:.02em;}
   .steps{display:flex;gap:28px;list-style:none;margin-top:16px;}
-  .step{flex:1;position:relative;background:var(--pale);border-radius:8px;padding:16px 14px;}
+  .step{flex:1;position:relative;background:var(--svc-card);border:1px solid var(--svc-line);border-radius:8px;padding:16px 14px;}
   .step:not(:last-child)::after{
     content:"";position:absolute;right:-19px;top:50%;
     width:9px;height:9px;
-    border-top:2px solid var(--green);border-right:2px solid var(--green);
+    border-top:2px solid var(--svc-accent);border-right:2px solid var(--svc-accent);
     transform:translateY(-50%) rotate(45deg);
   }
   .step-num{
     display:inline-flex;align-items:center;justify-content:center;
     width:24px;height:24px;border-radius:50%;
-    background:var(--green);color:#ffffff;font-size:14px;font-weight:700;line-height:1;
+    background:var(--svc-accent);color:#ffffff;font-size:14px;font-weight:700;line-height:1;
   }
   .step-title{display:block;margin-top:10px;font-size:16px;font-weight:700;line-height:1.5;}
   .step-text{display:block;margin-top:6px;font-size:14px;color:var(--muted);line-height:1.7;}
   .service-status{margin-top:32px;font-size:16px;}
-  .status-label{font-weight:700;}
   .service-link{margin-top:24px;}
   .service-button{
     display:inline-flex;align-items:center;min-height:48px;
-    padding:0 28px;background:var(--navy);color:#ffffff;
+    padding:0 28px;background:var(--svc-accent);color:#ffffff;
     font-size:16px;font-weight:700;text-decoration:none;border-radius:4px;
   }
-  .service-button:hover{background:#0b6e42;}
+  .service-button:hover{background:var(--svc-accent-dark);}
   @media (max-width:640px){
     .service-toggle{padding:24px 4px;}
     .service-panel-inner{padding:4px 4px 32px;}
@@ -237,7 +240,7 @@
         <h2>事業内容</h2>
       </div>
       <div class="service-list">
-        <div class="service-item">
+        <div class="service-item service-item--hitokoma">
           <h3 class="service-heading">
             <button class="service-toggle" type="button" aria-expanded="false" aria-controls="panel-hitokoma" id="toggle-hitokoma">
               <span>
@@ -249,8 +252,8 @@
           </h3>
           <div class="service-panel" id="panel-hitokoma" role="region" aria-labelledby="toggle-hitokoma" hidden>
             <div class="service-panel-inner">
-              <p class="service-about">離れて暮らす祖父母へ、写真とメッセージカードを毎月郵送するサービスです。送るのは孫世代と、子どもの写真を送りたい親世代です。スマートフォンを使いこなせない祖父母にも、印刷した写真がそのまま届きます。</p>
-              <p class="service-steps-title">仕組み</p>
+              <p class="service-about">送る側は孫世代と親世代です。孫の近況や子どもの成長を離れて暮らす祖父母へ届けます。受け取る側にスマートフォンは要りません。印刷した写真が毎月ポストに届きます。</p>
+              <p class="service-steps-title">お届けの流れ</p>
               <ol class="steps">
                 <li class="step">
                   <span class="step-num" aria-hidden="true">1</span>
@@ -264,7 +267,7 @@
                 </li>
                 <li class="step">
                   <span class="step-num" aria-hidden="true">3</span>
-                  <span class="step-title">毎月はじめに発送</span>
+                  <span class="step-title">毎月のはじめに発送</span>
                   <span class="step-text">前月の写真をまとめて、封筒で郵送します。</span>
                 </li>
                 <li class="step">
@@ -278,12 +281,12 @@
                   <span class="step-text">初回に送るアルバムに、毎月の写真が1年分溜まります。</span>
                 </li>
               </ol>
-              <p class="service-status"><span class="status-label">現在の状況：</span>申込を受け付けています。有料テスト（月額500円）の開始に向けて準備中です。</p>
+              <p class="service-status">申込受付中です。月額500円（送料込み）です。</p>
               <p class="service-link"><a class="service-button" href="https://hitokoma.link-with.jp/">サイトを見る</a></p>
             </div>
           </div>
         </div>
-        <div class="service-item">
+        <div class="service-item service-item--dining">
           <h3 class="service-heading">
             <button class="service-toggle" type="button" aria-expanded="false" aria-controls="panel-dining" id="toggle-dining">
               <span>
@@ -295,26 +298,26 @@
           </h3>
           <div class="service-panel" id="panel-dining" role="region" aria-labelledby="toggle-dining" hidden>
             <div class="service-panel-inner">
-              <p class="service-about">ビジネス会食のための口コミサービスです。個室の有無や席のつくりなど、会食で使いやすいかどうかという観点で店舗情報をまとめています。名古屋から開始しました。</p>
-              <p class="service-steps-title">仕組み</p>
+              <p class="service-about">接待や商談の席では、料理の味だけでは店を決められません。個室の有無や席のつくり、話のしやすさなど、会食で気にしたい点から店を探せる口コミサービスです。掲載は名古屋の店から始めています。</p>
+              <p class="service-steps-title">店選びの流れ</p>
               <ol class="steps">
                 <li class="step">
                   <span class="step-num" aria-hidden="true">1</span>
-                  <span class="step-title">初期情報を掲載</span>
-                  <span class="step-text">運営が会食の観点でまとめた店舗情報を掲載します。</span>
+                  <span class="step-title">会食の店を探す</span>
+                  <span class="step-text">名古屋の店を、エリアや予算から探せます。</span>
                 </li>
                 <li class="step">
                   <span class="step-num" aria-hidden="true">2</span>
-                  <span class="step-title">口コミが集まる</span>
-                  <span class="step-text">メンバーが、実際に会食で使った店の口コミを投稿します。</span>
+                  <span class="step-title">会食向きかを見比べる</span>
+                  <span class="step-text">個室の有無や席のつくりなど、会食で気にしたい点が店ごとにまとまっています。</span>
                 </li>
                 <li class="step">
                   <span class="step-num" aria-hidden="true">3</span>
-                  <span class="step-title">初期情報を外す</span>
-                  <span class="step-text">口コミが3件に達した店では、初期情報を表示から外します。</span>
+                  <span class="step-title">口コミを参考にする</span>
+                  <span class="step-text">実際に会食で使った人の口コミが、店選びの参考になります。</span>
                 </li>
               </ol>
-              <p class="service-status"><span class="status-label">現在の状況：</span>店舗情報を整備中です。</p>
+              <p class="service-status">名古屋の店舗情報を掲載中です。</p>
               <p class="service-link"><a class="service-button" href="https://dining.link-with.jp/">サイトを見る</a></p>
             </div>
           </div>
