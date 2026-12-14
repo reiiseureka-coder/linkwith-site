@@ -105,7 +105,6 @@
     background:none;border:none;cursor:pointer;text-align:left;
     font:inherit;color:inherit;
   }
-  .service-toggle:hover{background:var(--svc-tint);}
   .service-toggle:focus-visible{outline:2px solid var(--svc-accent);outline-offset:-2px;}
   .service-name{display:block;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:.02em;}
   .service-desc{display:block;margin-top:8px;font-size:18px;font-weight:400;color:var(--muted);max-width:40em;}
@@ -122,9 +121,10 @@
     transform:translate(-50%,-50%) rotate(90deg);opacity:0;
   }
   .service-panel{overflow:hidden;transition:height .3s ease;}
-  .service-panel-inner{padding:8px 8px 40px;background:var(--svc-tint);}
+  .service-panel-inner{padding:8px 8px 40px;}
   .service-about{font-size:18px;max-width:44em;}
   .service-steps-title{margin-top:32px;font-size:16px;font-weight:700;letter-spacing:.02em;}
+  .service-panel-inner > .service-steps-title:first-child{margin-top:0;}
   .steps{display:flex;gap:28px;list-style:none;margin-top:16px;}
   .step{flex:1;position:relative;background:var(--svc-card);border:1px solid var(--svc-line);border-radius:8px;padding:16px 14px;}
   .step:not(:last-child)::after{
@@ -252,7 +252,6 @@
           </h3>
           <div class="service-panel" id="panel-hitokoma" role="region" aria-labelledby="toggle-hitokoma" hidden>
             <div class="service-panel-inner">
-              <p class="service-about">送る側は孫世代と親世代です。孫の近況や子どもの成長を離れて暮らす祖父母へ届けます。受け取る側にスマートフォンは要りません。印刷した写真が毎月ポストに届きます。</p>
               <p class="service-steps-title">お届けの流れ</p>
               <ol class="steps">
                 <li class="step">
