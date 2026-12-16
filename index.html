@@ -108,6 +108,7 @@
     font:inherit;color:inherit;
   }
   .service-toggle:focus-visible{outline:2px solid var(--svc-accent);outline-offset:-2px;}
+  .service-toggle:active{background:var(--svc-tint);transform:scale(.99);}
   .service-name{display:block;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:.02em;}
   .service-desc{display:block;margin-top:8px;font-size:18px;font-weight:400;color:var(--muted);max-width:40em;}
   .service-icon{position:relative;flex:none;width:20px;height:20px;}
@@ -152,6 +153,7 @@
     font-size:16px;font-weight:700;text-decoration:none;border-radius:4px;
   }
   .service-button:hover{background:var(--svc-accent-dark);}
+  .service-button:active{background:var(--svc-accent-dark);transform:scale(.97);}
   @media (max-width:640px){
     .service-toggle{padding:24px 4px;}
     .service-panel-inner{padding:4px 4px 32px;}
@@ -164,6 +166,7 @@
   @media (prefers-reduced-motion:reduce){
     .service-panel{transition:none;}
     .service-icon::after{transition:none;}
+    .service-toggle:active,.service-button:active{transform:none;}
   }
 
   /* 進捗 */
